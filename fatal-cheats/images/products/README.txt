@@ -1,0 +1,1 @@
+Put your JPG, PNG or WEBP preview images in this folder.\nThen set the matching image property in products.js to a relative path, e.g.\nimage: "images/games/valorant.jpg"\n

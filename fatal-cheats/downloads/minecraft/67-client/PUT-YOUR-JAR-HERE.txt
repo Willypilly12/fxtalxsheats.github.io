@@ -1,0 +1,1 @@
+Drag the .jar into this folder, then press Save in the admin (or run UPDATE-DOWNLOADS.bat).

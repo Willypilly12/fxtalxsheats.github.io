@@ -1,0 +1,251 @@
+/* FXTALX game slots + preview showcase */
+#view[hidden]{display:none}
+
+/* Hero: fanned deck of game previews */
+.hero-visual.gs-has-deck .hero-emblem{opacity:.16;transform:scale(1.15)}
+.gs-deck{position:absolute;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none}
+.gs-deck-card{--spread:15deg;position:absolute;width:min(64%,330px);aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid #b46bff66;background:#140b1f;
+ box-shadow:0 22px 60px #000c,0 0 40px #8b5cf633;pointer-events:auto;transform-origin:50% 120%;
+ transform:rotate(calc((var(--i) - (var(--n) - 1) / 2) * var(--spread))) translateY(calc(var(--i) * -4px));
+ transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;animation:gsFloat 6s ease-in-out infinite;animation-delay:calc(var(--i) * -1.4s)}
+.gs-deck-card img{width:100%!important;height:100%!important;object-fit:cover;display:block}
+.gs-deck-card span{position:absolute;left:10px;bottom:9px;font:700 9px "DM Sans";letter-spacing:1.4px;text-transform:uppercase;color:#f3e8ff;background:#0d0714cc;border:1px solid #a855f755;padding:5px 8px;border-radius:6px}
+.gs-deck:hover .gs-deck-card{--spread:22deg}
+.gs-deck-card:hover{z-index:9;border-color:#d8b4fe;box-shadow:0 30px 80px #000,0 0 60px #a855f766;transform:rotate(0) translateY(-26px) scale(1.07)!important}
+@keyframes gsFloat{50%{margin-top:-10px}}
+
+/* Game slots section */
+.gs-section{padding-top:70px;padding-bottom:30px;scroll-margin-top:90px}
+.gs-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:28px}
+.gs-spot{position:relative;min-height:420px;border-radius:18px;overflow:hidden;border:1px solid #3d2557;background:#120a1b;box-shadow:0 30px 90px #6d28d922}
+.gs-spot-img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s ease,transform 5.5s ease}
+.gs-spot-img.on{opacity:1;transform:scale(1)}
+.gs-spot-shade{position:absolute;inset:0;background:linear-gradient(90deg,#0b0611f2 0%,#0b0611b3 38%,transparent 70%),linear-gradient(0deg,#0b0611cc,transparent 45%)}
+.gs-spot-info{position:absolute;left:32px;bottom:34px;max-width:390px;z-index:2}
+.gs-spot-info small{font-size:9px;letter-spacing:2px;color:#c084fc}
+.gs-spot-info h3{font:700 clamp(28px,3.4vw,42px)/1.05 "Space Grotesk";letter-spacing:-1.5px;margin:10px 0 10px;color:#fff}
+.gs-spot-info p{font-size:12px;line-height:1.7;color:#cbb8e6;margin:0 0 16px}
+.gs-spot-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.gs-spot-meta>span{font-size:9px;letter-spacing:1.3px;color:#e9d5ff;border:1px solid #a855f74d;background:#170c24cc;padding:7px 10px;border-radius:7px}
+.gs-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;margin-right:7px;animation:gsPulse 1.6s infinite}
+.gs-live b{font-weight:600}
+@keyframes gsPulse{50%{opacity:.35}}
+.gs-count{position:absolute;top:22px;right:24px;z-index:2;font:600 11px "Space Grotesk";color:#a997b8;letter-spacing:1px}
+.gs-count b{font-size:26px;color:#fff;margin-right:4px}
+.gs-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff12;z-index:3}
+.gs-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#d8b4fe);box-shadow:0 0 12px #a855f7}
+
+.gs-rail{display:grid;gap:10px;align-content:stretch}
+.gs-slot{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:10px;border-radius:13px;border:1px solid #2d1c40;background:linear-gradient(120deg,#1a1026,#120b1a);
+ position:relative;overflow:hidden;transition:border-color .25s,transform .25s,background .25s}
+.gs-slot:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#a855f7;transform:scaleY(0);transition:transform .3s}
+.gs-slot:hover,.gs-slot.on{border-color:#8b5cf6;transform:translateX(-4px);background:linear-gradient(120deg,#2a1440,#150c20)}
+.gs-slot.on:before{transform:scaleY(1)}
+.gs-slot-img{width:118px;flex:none;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid #ffffff14}
+.gs-slot-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gs-slot:hover .gs-slot-img img,.gs-slot.on .gs-slot-img img{transform:scale(1.1)}
+.gs-slot-txt{display:grid;gap:4px;min-width:0;flex:1}
+.gs-slot-txt small{font-size:8px;letter-spacing:1.4px;color:#a78bc9;text-transform:uppercase}
+.gs-slot-txt b{font:700 15px "Space Grotesk";color:#fff}
+.gs-slot-txt em{font-style:normal;font-size:10px;color:#c084fc}
+.gs-slot-arrow{font-style:normal;color:#c084fc;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#ffffff0a;margin-right:4px}
+
+/* Glare on tilted cards */
+.category-card,.product-card,.gs-more-card{transition:transform .25s ease,border-color .25s,box-shadow .25s;will-change:transform}
+.gs-tilting{box-shadow:0 25px 60px #000a,0 0 40px #8b5cf626}
+.category-card .category-art:before,.product-card .product-art:before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffff2e,transparent 45%)}
+.gs-tilting .category-art:before,.gs-tilting .product-art:before{opacity:1}
+
+/* Product page: more game slots */
+.gs-more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.gs-more-card{position:relative;display:block;aspect-ratio:16/10;border-radius:13px;overflow:hidden;border:1px solid #38234f}
+.gs-more-card img{width:100%!important;height:100%!important;max-width:none;padding:0!important;position:static!important;object-fit:cover;display:block;transition:transform .5s}
+.gs-more-card:hover img{transform:scale(1.07)}
+.gs-more-card>div{position:absolute;inset:auto 0 0;padding:30px 15px 13px;background:linear-gradient(transparent,#0b0611f0);display:grid;gap:3px}
+.gs-more-card small{font-size:8px;letter-spacing:1.5px;color:#c084fc;text-transform:uppercase}
+.gs-more-card b{font:700 16px "Space Grotesk";color:#fff}
+.gs-more-card span{font-size:10px;color:#cbb8e6}
+
+@media (max-width:900px){
+ .gs-layout{grid-template-columns:1fr}.gs-spot{min-height:340px}
+ .gs-more-grid{grid-template-columns:1fr 1fr}
+ .gs-deck-card{width:min(70%,260px)}
+}
+@media (max-width:560px){.gs-more-grid{grid-template-columns:1fr}.gs-spot-info{left:20px;right:20px}.gs-slot-img{width:92px}}
+@media (prefers-reduced-motion:reduce){.gs-deck-card{animation:none}.gs-spot-img{transition:opacity .3s}}
+
+/* Product page layout */
+.valorant-page .detail-top{align-items:start}
+.detail-info{position:sticky;top:96px}
+.cd-block{margin-top:26px}
+.cd-block h2{font:700 26px "Space Grotesk";letter-spacing:-1px;margin:0 0 14px}
+.cd-block h2 span,.cf-head h2 span{color:#a855f7}
+.cd-item{padding:14px 0 14px 16px;border-left:2px solid #3d2557;margin-bottom:8px;transition:border-color .25s}
+.cd-item:hover{border-color:#a855f7}
+.cd-item b{display:block;font:700 13px "Space Grotesk";color:#f3e8ff;margin-bottom:6px;letter-spacing:.3px}
+.cd-item p{margin:0;font-size:12px;line-height:1.8;color:#b8a2e8}
+.cd-note{font-size:11px;color:#9c8cb0;margin:14px 0 0;padding:11px 14px;border:1px solid #3d2557;border-radius:9px;background:#140c1d}
+
+/* Cheat features accordion */
+.cf-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:10px}
+.cf-head h2{margin-bottom:0!important}
+.cf-toggle-all{all:unset;cursor:pointer;font:600 11px "DM Sans";color:#e9d5ff;padding:10px 14px;border:1px solid #49306b;border-radius:9px;background:#1b102b;transition:border-color .2s}
+.cf-toggle-all:hover{border-color:#a855f7}
+.cf-list{border-top:1px solid #ffffff14}
+.cf-group{border-bottom:1px solid #ffffff14}
+.cf-row{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:22px;padding:19px 16px;border:1px solid transparent;border-radius:10px;transition:border-color .2s,background .2s}
+.cf-row:hover,.cf-row:focus-visible{border-color:#a855f7;background:#a855f70d}
+.cf-row small{font:600 10px "Space Grotesk";color:#c084fc;width:18px}
+.cf-row b{font:700 14px "Space Grotesk";color:#fff;flex:1}
+.cf-row em{font-style:normal;font-size:10px;color:#a997b8;padding:4px 9px;border-radius:20px;background:#ffffff0a}
+.cf-chev{width:8px;height:8px;border-right:1.5px solid #c084fc;border-bottom:1.5px solid #c084fc;transform:rotate(45deg) translateY(-3px);transition:transform .3s;margin-right:6px}
+.cf-group.open .cf-chev{transform:rotate(-135deg) translateY(-2px)}
+.cf-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.cf-group.open .cf-body{grid-template-rows:1fr}
+.cf-inner{overflow:hidden}
+.cf-inner ul{list-style:none;margin:0;padding:4px 16px 22px 56px;display:grid;grid-template-columns:repeat(3,1fr);gap:13px 24px}
+.cf-inner li{display:flex;gap:10px;font-size:11.5px;color:#d9cde4;line-height:1.4;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.cf-group.open li{opacity:1;transform:none}
+.cf-inner li i{font-style:normal;color:#c084fc}
+@media(max-width:900px){.cf-inner ul{grid-template-columns:1fr 1fr;padding-left:16px}.detail-info{position:static}}
+@media(max-width:560px){.cf-inner ul{grid-template-columns:1fr}}
+
+/* Out of stock */
+.oos-btn,.oos-btn:hover{background:#2a1d36!important;color:#9c8cb0!important;border-color:#3d2557!important;box-shadow:none!important;cursor:not-allowed;transform:none!important}
+.detail-badge.oos{color:#fca5a5;border-color:#f8717155}.detail-badge.oos i{background:#f87171;box-shadow:0 0 10px #f87171}
+.is-oos .product-card-top i{color:#fca5a5;border-color:#f8717155}
+.product-card.is-oos .product-art img,.gs-slot.is-oos .gs-slot-img img{filter:grayscale(.75) brightness(.7)}
+.product-card.is-oos .product-art:after{content:"OUT OF STOCK";position:absolute;inset:auto auto 12px 12px;z-index:5;font:700 9px "DM Sans";letter-spacing:1.4px;color:#fff;background:#b91c1ccc;padding:6px 9px;border-radius:6px;height:auto;width:auto}
+.gs-slot.is-oos em{color:#f87171}
+.gs-spot.is-oos .gs-live i{background:#f87171;box-shadow:0 0 10px #f87171}
+
+/* Category grid fits 5 */
+.category-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
+
+/* Minecraft hub */
+.mc-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center;margin:18px 0 20px}
+.mc-hero img{width:100%;border-radius:16px;border:1px solid #3d2557;box-shadow:0 30px 80px #6d28d92a}
+.mc-hero h1{font:700 clamp(36px,4.4vw,56px)/1 "Space Grotesk";letter-spacing:-2px;margin:12px 0 14px}
+.mc-hero h1 em{color:#a855f7;font-style:normal}
+.mc-hero p{font-size:13px;line-height:1.8;color:#b8a2e8}
+.mc-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.mc-tabs a{padding:10px 14px;border:1px solid #49306b;border-radius:9px;background:#1b102b;font-size:11px;color:#e9d5ff;transition:border-color .2s}
+.mc-tabs a:hover{border-color:#a855f7}.mc-tabs b{margin-left:6px;color:#c084fc}
+.mc-group{padding:40px 0 10px;border-top:1px solid #ffffff12;scroll-margin-top:90px}
+.mc-group-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+.mc-group-head h2{font:700 clamp(26px,3vw,36px) "Space Grotesk";letter-spacing:-1.2px;margin:10px 0 0}
+.mc-group-head h2 span{color:#a855f7}.mc-group-head p{font-size:12px;color:#a997b8}
+.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px}
+.mc-card{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:14px;border:1px solid #38234f;background:linear-gradient(150deg,#1f1230,#120b1a);transition:border-color .25s,transform .25s,box-shadow .25s}
+.mc-card:hover{border-color:#a855f7;transform:translateY(-4px);box-shadow:0 20px 50px #000a,0 0 30px #8b5cf622}
+.mc-card-top{display:flex;justify-content:space-between;align-items:center}
+.mc-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;font:700 14px "Space Grotesk";color:#fff;background:linear-gradient(135deg,#7c3aed,#c084fc);box-shadow:0 0 20px #a855f744}
+.mc-icon.big{width:96px;height:96px;font-size:34px;border-radius:22px}
+.mc-ver{font-size:9px;letter-spacing:1px;color:#c084fc;border:1px solid #49306b;padding:5px 8px;border-radius:6px}
+.mc-card h3{font:700 17px "Space Grotesk";margin:4px 0 0;color:#fff}
+.mc-card p{font-size:11px;line-height:1.6;color:#a997b8;margin:0;flex:1}
+.mc-card-foot{display:flex;justify-content:space-between;font-size:10px;color:#9c8cb0;padding-top:10px;border-top:1px solid #ffffff10}
+.mc-card-foot b{color:#d8b4fe;font-weight:600}
+
+/* Minecraft client page */
+.mc-client-top{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center;margin:20px 0 10px}
+.mc-client-art{position:relative;aspect-ratio:1/1;max-height:360px;border-radius:18px;border:1px solid #3d2557;display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 42%,#6d28d9aa,transparent 55%),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 32px),#140b1f;box-shadow:0 30px 80px #6d28d922}
+.mc-client-art small{position:absolute;left:16px;bottom:14px;font-size:9px;letter-spacing:1.5px;color:#d8b4fe}
+.mc-client h1{font:700 clamp(34px,4vw,50px)/1.05 "Space Grotesk";letter-spacing:-2px;margin:12px 0 10px}
+.mc-bio{font-size:13px;line-height:1.8;color:#b8a2e8;margin:0 0 6px}
+.mc-empty{font-size:12px;color:#9c8cb0;padding:18px;border:1px dashed #49306b;border-radius:10px}
+.mc-steps ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.mc-steps li{counter-increment:s;display:flex;gap:14px;align-items:center;font-size:12px;color:#d9cde4;padding:14px 16px;border:1px solid #2d1c40;border-radius:10px;background:#160e20}
+.mc-steps li:before{content:counter(s);flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:#2a1440;color:#d8b4fe;font:700 11px "Space Grotesk"}
+.mc-related{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.mc-related a{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:15px 17px;border:1px solid #38234f;border-radius:11px;background:#1b102b;transition:border-color .2s}
+.mc-related a:hover{border-color:#a855f7}.mc-related small{font-size:9px;color:#a78bc9;grid-column:1}
+.mc-related b{font:700 14px "Space Grotesk";color:#fff;grid-column:1}.mc-related i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:#c084fc}
+@media(max-width:900px){.mc-hero,.mc-client-top{grid-template-columns:1fr}.mc-client-art{max-height:240px}}
+
+/* ===== Minecraft v2 cards ===== */
+.mc-card{--ac:#a855f7;--ac2:#7c3aed;gap:12px;padding:18px;border:1px solid color-mix(in srgb,var(--ac) 35%,#2a1a3a);background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 9%,#120b1a),#0d0812 60%);box-shadow:inset 0 1px 0 #ffffff08}
+.mc-card:hover{border-color:var(--ac);box-shadow:0 20px 50px #000a,0 0 34px color-mix(in srgb,var(--ac) 25%,transparent)}
+.ty-pvp{--ac:#a855f7;--ac2:#7c3aed}.ty-utility{--ac:#22d3ee;--ac2:#0ea5e9}.ty-visuals{--ac:#f472b6;--ac2:#db2777}.ty-performance{--ac:#38bdf8;--ac2:#2563eb}.ty-simulation{--ac:#f59e0b;--ac2:#ea580c}
+.mc-badges{display:flex;align-items:center;gap:6px}.mc-badges em{margin-left:auto;font-style:normal;font:500 10px "Space Grotesk";color:#8b7d9c}
+.mc-badges.center{justify-content:center}
+.mc-type,.mc-st{font:700 8px "DM Sans";letter-spacing:1.2px;padding:4px 8px;border-radius:20px;border:1px solid}
+.mc-type{color:var(--ac);border-color:color-mix(in srgb,var(--ac) 55%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.st-new{color:#fb923c;border-color:#fb923c66;background:#fb923c14}.st-upd{color:#4ade80;border-color:#4ade8066;background:#4ade8014}
+.st-off{color:#cbd5e1;border-color:#94a3b866;background:#94a3b814}.st-bad{color:#fb923c;border-color:#f9731688;background:#f9731620}
+.mc-title{display:flex;gap:13px;align-items:center}
+.mc-title .mc-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 0 22px color-mix(in srgb,var(--ac) 40%,transparent);flex:none}
+.mc-title h3{margin:0 0 4px!important;font-size:18px!important}
+.mc-title small{font:600 9px "Space Grotesk";letter-spacing:.6px;color:var(--ac);line-height:1.4;display:block}
+.mc-card>p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:none!important}
+.mc-hl{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.mc-hl li{font-size:11px;font-weight:600;color:#e7dff0;display:flex;gap:9px;align-items:center}
+.mc-hl li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);flex:none}
+.mc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.mc-tags span{font:500 9px "Space Grotesk";color:#a997b8;padding:5px 8px;border-radius:6px;background:#ffffff08;border:1px solid #ffffff10}
+.mc-alt{font-size:10.5px;line-height:1.6;color:#d6cde2;padding:11px 12px;border-radius:9px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 8%,#0d0812)}
+.mc-alt b{display:block;color:#fff;margin-bottom:2px}.mc-alt u{color:var(--ac);text-decoration:none;font-weight:700}
+.mc-card .mc-card-foot{margin-top:auto;align-items:end;border-top:1px solid #ffffff10;padding-top:13px}
+.mc-card-foot small{display:block;font-size:8px;letter-spacing:1.3px;color:#7d6f8f}.mc-card-foot div b{font:700 13px "Space Grotesk";color:#fff}
+.mc-dl{font:700 10px "DM Sans";letter-spacing:.5px;color:#fff;padding:9px 14px;border-radius:9px;background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 6px 20px color-mix(in srgb,var(--ac) 35%,transparent)}
+.mc-dl.is-off{background:#2a2433;color:#b7aec4;box-shadow:none;border:1px solid #ffffff1a}
+.mc-card.ty-pvp .mc-dl.is-off,.st-bad~*{}
+.mc-dl.is-soon{background:#1b102b;color:#c4b5fd;border:1px solid #49306b;box-shadow:none}
+.mc-card.is-off .mc-title .mc-icon{filter:grayscale(.5)}
+
+/* ===== Minecraft v2 client page ===== */
+.mc-banner{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 22px;border-radius:14px;border:1px solid #f9731655;background:linear-gradient(110deg,#2a130b,#140c10);margin:8px 0 22px}
+.mc-banner b{color:#fed7aa;font:700 15px "Space Grotesk"}.mc-banner p{margin:6px 0 0;font-size:12px;color:#d6c3b8}
+.mc-layout{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start;margin-top:14px}
+.mc-side{position:sticky;top:96px;display:grid;gap:13px;justify-items:center;text-align:center;padding:26px 22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--ac) 40%,#2a1a3a);background:linear-gradient(170deg,color-mix(in srgb,var(--ac) 12%,#120b1a),#0d0812 55%)}
+.mc-side .mc-icon.big{width:92px;height:92px;font-size:32px;border-radius:22px;background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 0 40px color-mix(in srgb,var(--ac) 45%,transparent)}
+.mc-side h1{font:700 32px/1.05 "Space Grotesk"!important;letter-spacing:-1.2px;margin:2px 0 0!important}
+.mc-tagline{margin:0;font-size:12px;color:#b8a2e8}
+.mc-stats{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.mc-stats>div{text-align:left;padding:11px 12px;border-radius:10px;background:#0b0710;border:1px solid #ffffff10}
+.mc-stats small{display:block;font-size:8px;letter-spacing:1.3px;color:#7d6f8f;margin-bottom:5px}.mc-stats b{font:700 12px "Space Grotesk";color:#fff}
+.mc-stats b.green{color:#4ade80}.mc-stats b.red{color:#fb923c}
+.mc-bigbtn{all:unset;box-sizing:border-box;cursor:pointer;width:100%;text-align:center;padding:14px;border-radius:11px;font:700 12px "DM Sans";letter-spacing:.4px;color:#fff;background:linear-gradient(135deg,var(--ac2,#7c3aed),var(--ac,#a855f7));box-shadow:0 10px 28px color-mix(in srgb,var(--ac,#a855f7) 35%,transparent);transition:transform .2s}
+.mc-bigbtn:hover{transform:translateY(-2px)}
+.mc-banner .mc-bigbtn{width:auto;padding:12px 18px;white-space:nowrap}
+.mc-bigbtn.is-off{background:#221c2b;color:#a99fb6;box-shadow:none;cursor:not-allowed;border:1px solid #ffffff14;transform:none}
+.mc-ghostbtn{width:100%;box-sizing:border-box;padding:12px;border-radius:11px;border:1px solid #49306b;background:#140c1d;color:#e9d5ff;font:600 11px "DM Sans"}
+.mc-ghostbtn:hover{border-color:#a855f7}
+.mc-help{width:100%;box-sizing:border-box;text-align:left;padding:14px;border-radius:11px;border:1px solid #6366f155;background:linear-gradient(140deg,#1e1b4b88,#120b1a)}
+.mc-help b{font-size:12px;color:#fff}.mc-help p{margin:5px 0 0;font-size:11px;line-height:1.6;color:#c7c2e6}
+.mc-main{display:grid;gap:16px;min-width:0}
+.mc-panel{padding:24px 26px;border-radius:16px;border:1px solid #2d1c40;background:linear-gradient(160deg,#160e21,#0e0914)}
+.mc-panel h2{font:700 clamp(22px,2.4vw,28px) "Space Grotesk";letter-spacing:-1px;margin:10px 0 14px}.mc-panel h2 span{color:#a855f7}
+.mc-panel>p{font-size:12.5px;line-height:1.85;color:#c3b2dc;margin:0}
+.mc-hlgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mc-hlgrid>div{display:flex;gap:10px;align-items:center;padding:14px;border-radius:11px;border:1px solid #3d2557;background:#120b1a}
+.mc-hlgrid i{font-style:normal;color:#4ade80}.mc-hlgrid b{font-size:12px;color:#f3e8ff}
+.mc-panel.cf-section{padding-bottom:10px}
+.mc-reqs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mc-reqs span{font-size:11px;color:#e9d5ff;padding:8px 12px;border-radius:8px;border:1px solid #49306b;background:#1b102b}
+.mc-reqs span:before{content:"REQUIRED · ";font-size:8px;letter-spacing:1px;color:#c084fc}
+.mc-paths{margin-top:16px;display:grid;gap:8px}
+.mc-paths small{font-size:9px;letter-spacing:1.4px;color:#a78bc9}
+.mc-paths>div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid #2d1c40;background:#0b0710}
+.mc-paths b{font:700 9px "Space Grotesk";letter-spacing:1px;color:#c084fc;width:64px;flex:none}
+.mc-paths code{flex:1;font-size:11px;color:#e7dff0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-paths button{all:unset;cursor:pointer;font:600 10px "DM Sans";color:#e9d5ff;padding:7px 11px;border-radius:7px;border:1px solid #49306b;background:#1b102b}
+.mc-paths button:hover{border-color:#a855f7}
+.mc-panel.faq-extra{grid-template-columns:1fr}
+@media(max-width:900px){.mc-layout{grid-template-columns:1fr}.mc-side{position:static}.mc-hlgrid{grid-template-columns:1fr}.mc-banner{flex-direction:column;align-items:flex-start}}
+
+/* Client pictures */
+.mc-shot{margin:-18px -18px 2px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid #ffffff12;border-radius:14px 14px 0 0;background:#0b0710}
+.mc-shot img{width:100%!important;height:100%!important;object-fit:cover;display:block;transition:transform .5s}
+.mc-card:hover .mc-shot img{transform:scale(1.05)}
+.mc-pageshot{margin:0 0 16px;border-radius:12px;overflow:hidden;border:1px solid #3d2557}
+.mc-pageshot img{width:100%!important;height:auto!important;display:block}
+.is-preview .fx-tools,.is-preview .fx-loader{display:none!important}
+
+/* v11: picture logos */
+.mc-icon.has-logo{background:#120a1f!important;padding:0;overflow:hidden;box-shadow:0 0 0 1px #ffffff1a,0 0 20px #a855f733!important}
+.mc-icon.has-logo img{width:100%!important;height:100%!important;object-fit:cover;display:block;border-radius:inherit}
+/* v13: no label over the Minecraft picture */
+.cat-minecraft .category-art>span,.cat-minecraft .category-art>small{display:none}

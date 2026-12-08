@@ -1,0 +1,2 @@
+Drag your EXE (or ZIP) into this folder, then double-click UPDATE-DOWNLOADS.bat.
+The newest file in here becomes the download for this product automatically.

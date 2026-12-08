@@ -1,0 +1,1 @@
+Drag this client's .jar into this folder, then double-click UPDATE-DOWNLOADS.bat.

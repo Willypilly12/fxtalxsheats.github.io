@@ -1,0 +1,35 @@
+/* FXTALX v13 header: floating glass bar */
+.top-strip{position:relative;overflow:hidden;background:linear-gradient(90deg,#5b21b6,#9333ea 45%,#7c3aed)!important}
+.top-strip:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff2e 50%,transparent 70%);transform:translateX(-100%);animation:fxShine 6s ease-in-out infinite;pointer-events:none}
+@keyframes fxShine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+.header{position:sticky!important;top:12px!important;z-index:40!important;height:64px!important;width:min(1280px,calc(100% - 32px));margin:12px auto 0;padding:0 10px 0 18px!important;border-radius:18px;border:1px solid #ffffff14!important;
+ background:linear-gradient(180deg,#1a1027cc,#120b1dcc)!important;backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+ box-shadow:0 10px 40px #0007,inset 0 1px 0 #ffffff12!important;transition:height .3s,top .3s,box-shadow .3s,background .3s!important}
+.header:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(90deg,transparent,#a855f780,#c084fc,#a855f780,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
+.header.is-scrolled{height:56px!important;top:8px!important;background:linear-gradient(180deg,#1a1027f0,#120b1df0)!important;box-shadow:0 14px 50px #000a,0 0 0 1px #a855f722,inset 0 1px 0 #ffffff12!important}
+
+.header .logo{display:flex;align-items:center;gap:11px;font:700 17px "Space Grotesk";letter-spacing:-.2px}
+.header .logo-mark{position:relative;width:36px!important;height:36px!important;border-radius:11px!important;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#a855f7,#6d28d9)!important;box-shadow:0 0 0 1px #ffffff26 inset,0 6px 22px #a855f766!important;transition:transform .3s}
+.header .logo-mark:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff60 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s}
+.header .logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
+.header .logo:hover .logo-mark:after{transform:translateX(120%)}
+
+.header nav{position:relative;display:flex;align-items:center;gap:2px!important;padding:4px;border-radius:999px;background:#ffffff08;border:1px solid #ffffff0f;font-size:12.5px!important;font-weight:600;color:#bfb2cf!important}
+.header nav a{position:relative;z-index:1;padding:8px 16px!important;border-radius:999px;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:color .2s!important}
+.header nav a:after{display:none!important}
+.header nav a:hover{color:#fff!important}
+.header nav a.is-active{color:#fff!important}
+.fx-pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 4px 18px #a855f755,inset 0 1px 0 #ffffff33;opacity:0;transition:left .35s cubic-bezier(.3,.8,.3,1),width .35s cubic-bezier(.3,.8,.3,1),opacity .25s}
+.header nav .online-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e88;animation:fxPing 2s infinite}
+@keyframes fxPing{0%{box-shadow:0 0 0 0 #22c55e88}80%,100%{box-shadow:0 0 0 7px #22c55e00}}
+
+.header-right{gap:10px!important}
+.header .discord{display:flex;align-items:center;gap:6px;height:42px;padding:0 18px!important;border-radius:12px!important;font-size:12.5px!important;font-weight:700;color:#fff!important;background:linear-gradient(135deg,#a855f7,#7c3aed)!important;border:0!important;box-shadow:0 8px 24px #a855f74d,inset 0 1px 0 #ffffff40!important;transition:transform .2s,box-shadow .2s!important}
+.header .discord:hover{transform:translateY(-1px);box-shadow:0 12px 30px #a855f777,inset 0 1px 0 #ffffff40!important}
+.header .discord span{transition:transform .2s}.header .discord:hover span{transform:translate(2px,-2px)}
+
+.scroll-progress,.fx-progress{z-index:60!important}
+@media(max-width:1000px){.header nav a{padding:8px 11px!important}}
+@media(max-width:850px){.header{width:calc(100% - 20px);padding:0 8px 0 14px!important}.header nav{display:none;position:absolute!important;top:calc(100% + 8px)!important;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px!important;padding:8px;border-radius:16px;background:#160d22f5!important;border:1px solid #ffffff14;box-shadow:0 20px 50px #000a}.header nav.open{display:flex}.header nav a{padding:12px 14px!important}.fx-pill{display:none}.header nav a.is-active{background:#a855f733}.mobile-menu{display:grid!important}}
+@media(max-width:600px){.header .discord{padding:0 12px!important;font-size:11px!important}}
